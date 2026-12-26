@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.vercel"
+    }
+  },
+  "daemons": {
+    "jobs": {
+      "root": ".",
+      "entrypoint": "Dockerfile.vercel",
+      "command": [
+        "bundle",
+        "exec",
+        "script/delayed_job",
+        "run"
+      ],
+      "instances": {
+        "cdg1": 1
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}
