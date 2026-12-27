@@ -71,6 +71,13 @@ ENV COMPILE_ASSETS_NPM_INSTALL=0
 RUN unset RUBY && bundle config --global build.nokogiri --use-system-libraries && \
   bundle config --global build.ffi --enable-system-libffi && \
   bundle install
-RUN yarn install --frozen-lockfile || yarn install --frozen-lockfile --network-concurrency 1 && \
-  bin/rails canvas:compile_assets --trace && \
+RUN set -eu; \
+  if ! yarn install --frozen-lockfile > /tmp/yarn-install.log 2>&1; then \
+    if ! yarn install --frozen-lockfile --network-concurrency 1 >> /tmp/yarn-install.log 2>&1; then \
+      tail -n 120 /tmp/yarn-install.log; exit 1; \
+    fi; \
+  fi; \
+  if ! bin/rails canvas:compile_assets > /tmp/canvas-assets.log 2>&1; then \
+    tail -n 120 /tmp/canvas-assets.log; exit 1; \
+  fi; \
   rm -rf node_modules
