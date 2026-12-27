@@ -80,4 +80,4 @@ RUN set -eu; \
   if ! bin/rails canvas:compile_assets > /tmp/canvas-assets.log 2>&1; then \
     tail -n 120 /tmp/canvas-assets.log; exit 1; \
   fi; \
-  rm -rf node_modules
+  rm -rf node_modules /home/docker/.cache/yarn /tmp/yarn-install.log /tmp/canvas-assets.log
