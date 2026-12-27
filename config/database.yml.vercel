@@ -1,6 +1,6 @@
 production:
   adapter: postgresql
-  url: <%= ENV.fetch("DATABASE_URL") %>
+ url: <%= ENV.fetch("DATABASE_URL", "postgresql://postgres:postgres@127.0.0.1/canvas_production") %>
   encoding: utf8
   timeout: 5000
   prepared_statements: false
