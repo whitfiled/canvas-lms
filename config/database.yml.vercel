@@ -1,0 +1,6 @@
+production:
+  adapter: postgresql
+  url: <%= ENV.fetch("DATABASE_URL") %>
+  encoding: utf8
+  timeout: 5000
+  prepared_statements: false
