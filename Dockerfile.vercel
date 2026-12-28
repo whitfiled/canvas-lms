@@ -66,6 +66,7 @@ USER docker
 
 COPY --chown=docker:docker . /usr/src/app
 COPY --chown=docker:docker config/database.yml.vercel /usr/src/app/config/database.yml
+COPY --chown=docker:docker config/security.yml.vercel /usr/src/app/config/security.yml
 RUN mkdir -p tmp/files
 ENV COMPILE_ASSETS_BRAND_CONFIGS=0
 ENV COMPILE_ASSETS_NPM_INSTALL=0
