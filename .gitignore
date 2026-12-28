@@ -112,3 +112,6 @@ coverage-karma
 /.devcontainer/*
 /!.devcontainer/.keep
 .claude/scheduled_tasks.lock
+.vercel
+.env.local
+.env.*.local
