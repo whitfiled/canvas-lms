@@ -25,6 +25,14 @@ Rails.root.glob("{gems,vendor}/plugins/*/config/pre_routes.rb") do |pre_routes|
 end
 
 CanvasRails::Application.routes.draw do
+  get "/dist/brandable_css/:md5/variables-:checksum.:format",
+      to: "brand_config_assets#show",
+      constraints: {
+        md5: /[a-f0-9]{32}/,
+        checksum: /[a-f0-9]{32}/,
+        format: /css|js|json/
+      }
+
   # Test-only routes for Selenium tests with mock LTI tool
   if Rails.env.test?
     post "/test/mock_lti/ui", to: "test/mock_lti#ui"
